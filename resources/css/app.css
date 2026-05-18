@@ -1,11 +1,61 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
-
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply text-slate-700 antialiased;
+    }
 }
+
+@layer components {
+    .card {
+        @apply bg-white rounded-2xl shadow-sm ring-1 ring-slate-200/60;
+    }
+    .card-hover {
+        @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 hover:ring-slate-300;
+    }
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-colors;
+    }
+    .btn-primary {
+        @apply btn bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm shadow-indigo-600/20;
+    }
+    .btn-secondary {
+        @apply btn bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50;
+    }
+    .btn-danger {
+        @apply btn bg-rose-600 text-white hover:bg-rose-700;
+    }
+    .btn-ghost {
+        @apply btn text-slate-600 hover:bg-slate-100;
+    }
+    .input {
+        @apply block w-full rounded-lg border-slate-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500;
+    }
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    }
+    .badge-indigo { @apply badge bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-100; }
+    .badge-emerald { @apply badge bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-100; }
+    .badge-amber { @apply badge bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-100; }
+    .badge-slate { @apply badge bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200; }
+    .badge-rose { @apply badge bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-100; }
+
+    .gradient-mesh {
+        background-image:
+            radial-gradient(at 20% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+            radial-gradient(at 80% 20%, rgba(168, 85, 247, 0.12) 0px, transparent 50%),
+            radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.10) 0px, transparent 50%);
+    }
+}
+
+.cover-1 { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+.cover-2 { background: linear-gradient(135deg, #0ea5e9, #6366f1); }
+.cover-3 { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+.cover-4 { background: linear-gradient(135deg, #10b981, #14b8a6); }
+.cover-5 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+.cover-6 { background: linear-gradient(135deg, #8b5cf6, #ec4899); }

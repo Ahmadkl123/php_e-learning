@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport — E-Learning UPF</title>
+<style>
+    @page { size: A4; margin: 18mm 16mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1f2937; }
+    .page { page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+
+    /* Typography */
+    h1 { font-size: 24pt; margin: 0 0 6pt; color: #111827; letter-spacing: -0.01em; }
+    h2 { font-size: 16pt; margin: 14pt 0 6pt; color: #1e293b; padding-bottom: 4pt; border-bottom: 1px solid #e5e7eb; }
+    h3 { font-size: 12pt; margin: 10pt 0 4pt; color: #1e293b; }
+    p { margin: 0 0 6pt; text-align: justify; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-family: 'Consolas', 'Monaco', monospace; font-size: 9pt; color: #4338ca; }
+    a { color: #4338ca; }
+
+    /* Cover */
+    .cover { padding: 40pt 0; text-align: center; }
+    .cover .tag { display: inline-block; padding: 4pt 12pt; background: #eef2ff; color: #4338ca; border-radius: 999px; font-size: 9pt; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 20pt; }
+    .cover h1 { font-size: 32pt; margin-bottom: 8pt; }
+    .cover .subtitle { font-size: 14pt; color: #475569; margin-bottom: 30pt; }
+    .cover .gradient { display: block; height: 6pt; background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899); border-radius: 3pt; margin: 30pt auto; width: 80%; }
+    .cover-meta { margin-top: 28pt; line-height: 1.8; }
+    .cover-meta .row { font-size: 11pt; }
+    .cover-meta .row strong { color: #1e293b; }
+
+    /* Layout */
+    .lead { font-size: 11pt; color: #475569; margin-bottom: 12pt; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10pt; }
+
+    /* Card */
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6pt; padding: 10pt 12pt; }
+    .card .label { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; }
+    .card .value { font-size: 16pt; font-weight: 700; color: #1e293b; margin-top: 2pt; }
+    .card .desc { font-size: 9pt; color: #64748b; margin-top: 1pt; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin: 6pt 0 8pt; font-size: 9.5pt; }
+    th, td { text-align: left; padding: 5pt 8pt; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f1f5f9; color: #334155; font-weight: 600; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Screenshots */
+    figure { margin: 8pt 0; }
+    figure img { width: 100%; border: 1px solid #e2e8f0; border-radius: 4pt; display: block; }
+    figcaption { font-size: 8.5pt; color: #64748b; text-align: center; margin-top: 3pt; font-style: italic; }
+    .shot-half { width: 100%; }
+
+    /* Lists */
+    ul { margin: 4pt 0 8pt; padding-left: 16pt; }
+    li { margin-bottom: 3pt; }
+
+    /* TOC */
+    .toc { padding: 14pt 16pt; background: #f8fafc; border-left: 3pt solid #6366f1; border-radius: 4pt; margin-top: 14pt; }
+    .toc h3 { margin: 0 0 6pt; color: #4338ca; }
+    .toc ol { margin: 0; padding-left: 18pt; font-size: 10pt; }
+
+    /* Footer note */
+    .footnote { font-size: 8.5pt; color: #64748b; margin-top: 10pt; padding-top: 6pt; border-top: 1px solid #e5e7eb; }
+
+    /* Section header tag */
+    .section-tag { display: inline-block; padding: 2pt 8pt; border-radius: 4pt; font-size: 8.5pt; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4pt; }
+    .tag-indigo { background: #eef2ff; color: #4338ca; }
+    .tag-emerald { background: #ecfdf5; color: #047857; }
+    .tag-pink { background: #fdf2f8; color: #be185d; }
+    .tag-amber { background: #fffbeb; color: #b45309; }
+
+    /* Bash block */
+    pre { background: #0f172a; color: #e2e8f0; padding: 8pt 10pt; border-radius: 4pt; font-size: 8.5pt; line-height: 1.45; font-family: 'Consolas', 'Monaco', monospace; overflow: hidden; }
+    pre .cmt { color: #94a3b8; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 8pt 0; }
+    .stat-grid .card { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ╔════ PAGE 1 — COVER + INTRO ════ -->
+<section class="page">
+    <div class="cover">
+        <div class="tag">UPF · GINFO3 · Technologie Web 2 · 2025-2026</div>
+        <h1>E-Learning UPF</h1>
+        <div class="subtitle">Plateforme de formation en ligne avec Laravel 12</div>
+        <span class="gradient"></span>
+
+        <div class="cover-meta">
+            <div class="row"><strong>Projet de fin de module</strong></div>
+            <div class="row">Sujet 2 — Plateforme e-learning</div>
+            <div class="row" style="margin-top: 18pt;">Réalisé par : <strong>[Binôme — à compléter]</strong></div>
+            <div class="row">Encadrant : <strong>Pr. Marwane KZADRI</strong></div>
+            <div class="row">Année universitaire : 2025 - 2026</div>
+        </div>
+    </div>
+
+    <h2 style="margin-top: 30pt;">Sommaire</h2>
+    <div class="toc">
+        <ol>
+            <li>Introduction et contexte du projet</li>
+            <li>Description générale &amp; architecture technique</li>
+            <li>Côté apprenant : catalogue et inscription</li>
+            <li>Apprentissage : chapitres, quiz et certificat</li>
+            <li>Côté formateur : création et gestion des cours</li>
+            <li>Côté administrateur, API REST et conclusion</li>
+        </ol>
+    </div>
+
+    <h2>1. Introduction</h2>
+    <p>Dans le cadre du module <em>Technologie Web 2</em>, nous avons conçu et développé une <strong>application web complète</strong> avec le framework Laravel. Notre choix s'est porté sur le <strong>sujet n°2 : Plateforme e-learning</strong>, en raison de sa richesse fonctionnelle (multi-rôles, upload de fichiers, quiz, certificats) et de son utilité concrète pour notre propre cursus universitaire.</p>
+    <p>L'application, baptisée <strong>E-Learning UPF</strong>, permet à des formateurs de publier des cours structurés en chapitres avec des supports PDF, à des apprenants de s'y inscrire, suivre leur progression chapitre par chapitre, passer des quiz et obtenir un certificat de réussite à la fin de chaque parcours. Une interface d'administration complète permet de superviser la plateforme.</p>
+    <p>Le présent rapport décrit l'application, son architecture, ses fonctionnalités et son utilisation, organisé selon les trois rôles d'utilisateurs : <strong>apprenant</strong>, <strong>formateur</strong> et <strong>administrateur</strong>.</p>
+</section>
+
+<!-- ╔════ PAGE 2 — DESCRIPTION + ARCHITECTURE ════ -->
+<section class="page">
+    <span class="section-tag tag-indigo">Architecture</span>
+    <h2>2. Description générale et architecture technique</h2>
+
+    <h3>2.1 Stack technique</h3>
+    <p>Le projet s'appuie sur un ensemble de technologies modernes et largement adoptées par l'industrie :</p>
+    <table>
+        <tr><th>Couche</th><th>Technologie</th><th>Rôle</th></tr>
+        <tr><td>Backend</td><td><code>PHP 8.2</code> + <code>Laravel 12</code></td><td>Framework MVC, routing, ORM Eloquent</td></tr>
+        <tr><td>Authentification web</td><td>Laravel Breeze</td><td>Inscription, connexion, profil, mot de passe</td></tr>
+        <tr><td>Authentification API</td><td>Laravel Sanctum</td><td>Tokens Bearer pour les endpoints JSON</td></tr>
+        <tr><td>Frontend</td><td>Blade + Tailwind CSS 3 + Alpine.js</td><td>Templating, styles utility-first, interactivité légère</td></tr>
+        <tr><td>Base de données</td><td>MySQL / MariaDB</td><td>Stockage relationnel (XAMPP en local)</td></tr>
+        <tr><td>Build</td><td>Vite</td><td>Bundling CSS/JS pour production</td></tr>
+    </table>
+
+    <h3>2.2 Données du seed</h3>
+    <p>Pour faciliter la démonstration, la base est pré-remplie via un <code>DatabaseSeeder</code> qui télécharge également des photos de couverture topiquement adaptées :</p>
+    <div class="stat-grid">
+        <div class="card"><div class="label">Cours</div><div class="value">22</div><div class="desc">21 publiés · 1 brouillon</div></div>
+        <div class="card"><div class="label">Formateurs</div><div class="value">7</div><div class="desc">spécialisés par domaine</div></div>
+        <div class="card"><div class="label">Chapitres</div><div class="value">51</div><div class="desc">contenu pédagogique</div></div>
+        <div class="card"><div class="label">Quiz</div><div class="value">22</div><div class="desc">65 questions · 195 réponses</div></div>
+    </div>
+
+    <h3>2.3 Modèle de données — 9 tables métier</h3>
+    <table>
+        <tr><th>Table</th><th>Rôle</th></tr>
+        <tr><td><code>users</code></td><td>Utilisateurs avec rôle (admin / formateur / apprenant), avatar, bio</td></tr>
+        <tr><td><code>courses</code></td><td>Cours : titre, slug, description, niveau, formateur, image de couverture, PDF support</td></tr>
+        <tr><td><code>chapters</code></td><td>Chapitres d'un cours (texte, PDF, position)</td></tr>
+        <tr><td><code>enrollments</code></td><td>Inscription d'un apprenant à un cours</td></tr>
+        <tr><td><code>quizzes</code></td><td>Quiz attaché à un chapitre, avec score minimum</td></tr>
+        <tr><td><code>questions</code></td><td>Questions d'un quiz</td></tr>
+        <tr><td><code>answers</code></td><td>Réponses possibles + indicateur de bonne réponse</td></tr>
+        <tr><td><code>progressions</code></td><td>Progression d'un apprenant sur un chapitre + score quiz</td></tr>
+        <tr><td><code>certificates</code></td><td>Certificat émis avec un code unique de vérification</td></tr>
+    </table>
+
+    <h3>2.4 Sécurité et droits d'accès</h3>
+    <p>L'accès aux fonctionnalités est strictement filtré par <strong>trois rôles</strong>. Les pages sensibles sont protégées par le middleware <code>auth</code>, et un middleware personnalisé <code>role:admin,formateur</code> filtre l'accès aux actions d'édition. Les formulaires utilisent un token <code>@csrf</code> systématique, les mots de passe sont hashés en <code>bcrypt</code> (12 rounds) et les tokens API Sanctum sont stockés hashés. Toutes les entrées sont validées côté serveur via des règles Laravel (FormRequest).</p>
+</section>
+
+<!-- ╔════ PAGE 3 — APPRENANT : CATALOGUE + INSCRIPTION ════ -->
+<section class="page">
+    <span class="section-tag tag-emerald">Apprenant — Découverte</span>
+    <h2>3. Catalogue et inscription</h2>
+
+    <p>L'apprenant arrive sur la <strong>page d'accueil</strong> qui présente un bandeau d'introduction et le catalogue complet des cours. Une zone de recherche par mot-clé et des pilules de filtrage par catégorie permettent de naviguer facilement parmi les 22 cours disponibles.</p>
+
+    <figure>
+        <img src="screenshots/01-catalogue.png" alt="Catalogue des cours">
+        <figcaption>Figure 1 — Page d'accueil et catalogue (22 cours, recherche, filtres par catégorie)</figcaption>
+    </figure>
+
+    <p>Chaque carte de cours affiche son titre, sa catégorie, son niveau, son formateur et son nombre de chapitres. Un dégradé coloré sert d'arrière-plan lorsqu'aucune image de couverture n'est définie ; sinon, la photo téléchargée s'affiche.</p>
+
+    <h3>3.1 Détail d'un cours et inscription</h3>
+    <p>En cliquant sur une carte, l'apprenant accède au <strong>détail du cours</strong> : présentation du formateur, programme structuré en chapitres, statistiques (nombre d'inscrits, date de création) et bouton d'inscription. Pour un apprenant déjà inscrit, le bouton est remplacé par la <strong>barre de progression</strong> (% de chapitres terminés) et un bouton vers le certificat lorsque le cours est entièrement complété.</p>
+
+    <figure>
+        <img src="screenshots/02-detail-cours-public.png" alt="Détail d'un cours">
+        <figcaption>Figure 2 — Détail d'un cours avec programme, formateur et bouton d'inscription</figcaption>
+    </figure>
+
+    <p class="footnote">L'inscription génère une ligne dans la table <code>enrollments</code> et débloque immédiatement l'accès à tous les chapitres du cours pour l'apprenant.</p>
+</section>
+
+<!-- ╔════ PAGE 4 — APPRENTISSAGE : CHAPITRES, QUIZ, CERTIFICAT ════ -->
+<section class="page">
+    <span class="section-tag tag-emerald">Apprenant — Apprentissage</span>
+    <h2>4. Apprentissage : chapitres, quiz et certificat</h2>
+
+    <h3>4.1 Tableau de bord apprenant</h3>
+    <p>Une fois connecté, l'apprenant accède à un tableau de bord personnalisé affichant ses statistiques (cours suivis, cours terminés, certificats obtenus), une zone « Continuer l'apprentissage » avec ses cours en cours, et la liste de ses certificats récents.</p>
+
+    <figure>
+        <img src="screenshots/05-dashboard-apprenant.png" alt="Tableau de bord apprenant">
+        <figcaption>Figure 3 — Tableau de bord de l'apprenant Salma Tazi</figcaption>
+    </figure>
+
+    <h3>4.2 Lecture d'un chapitre et passage du quiz</h3>
+    <p>Chaque chapitre présente son contenu pédagogique, un éventuel PDF d'accompagnement téléchargeable, et un quiz si le formateur en a défini un. L'apprenant peut soit valider le chapitre via un bouton « Marquer comme terminé », soit passer le quiz pour valider sa compréhension.</p>
+
+    <div class="grid-2">
+        <figure>
+            <img src="screenshots/07-chapitre-detail.png" alt="Lecture d'un chapitre">
+            <figcaption>Figure 4 — Chapitre avec PDF et lien vers le quiz</figcaption>
+        </figure>
+        <figure>
+            <img src="screenshots/08-quiz-questions.png" alt="Quiz QCM">
+            <figcaption>Figure 5 — Quiz à choix unique (3 questions)</figcaption>
+        </figure>
+    </div>
+
+    <p>Le quiz est composé de questions à choix unique. Le score est calculé automatiquement à la soumission ; si l'apprenant atteint le seuil de réussite (60% par défaut), le chapitre est marqué comme terminé.</p>
+
+    <h3>4.3 Certificat de réussite</h3>
+    <p>Lorsqu'un apprenant complète <strong>100% des chapitres</strong> d'un cours, il peut générer un <strong>certificat de réussite</strong> avec un code unique de vérification publique. Le certificat adopte un design de diplôme officiel et peut être imprimé en PDF directement depuis le navigateur.</p>
+
+    <figure>
+        <img src="screenshots/10-certificat-detail.png" alt="Certificat de réussite">
+        <figcaption>Figure 6 — Certificat délivré à Salma Tazi pour le cours « Introduction à Laravel 12 »</figcaption>
+    </figure>
+</section>
+
+<!-- ╔════ PAGE 5 — FORMATEUR ════ -->
+<section class="page">
+    <span class="section-tag tag-amber">Formateur — Création</span>
+    <h2>5. Côté formateur : création et gestion des cours</h2>
+
+    <p>Les formateurs disposent d'un espace dédié pour créer, modifier et supprimer leurs cours. Leur tableau de bord présente trois statistiques clés et la liste de leurs cours avec leur statut (publié / brouillon).</p>
+
+    <figure>
+        <img src="screenshots/12-dashboard-formateur.png" alt="Tableau de bord formateur">
+        <figcaption>Figure 7 — Tableau de bord du formateur Marwane Kzadri</figcaption>
+    </figure>
+
+    <h3>5.1 Création d'un cours avec couverture et PDF</h3>
+    <p>Le formulaire de création comprend deux uploaders sophistiqués construits avec <strong>Alpine.js</strong> : un pour l'<strong>image de couverture</strong> (aperçu en temps réel, formats JPG/PNG/WEBP, 2 MB max) et un pour le <strong>support de cours PDF</strong> (20 MB max). Les boutons « Remplacer » et « Supprimer » gèrent le cycle de vie du fichier, et les anciens fichiers sont automatiquement supprimés du disque lors du remplacement.</p>
+
+    <figure>
+        <img src="screenshots/13-form-creation-cours.png" alt="Formulaire de création d'un cours">
+        <figcaption>Figure 8 — Formulaire de création avec uploader d'image de couverture et de PDF</figcaption>
+    </figure>
+
+    <h3>5.2 Liste des cours créés</h3>
+    <p>La page « Mes cours créés » présente l'ensemble des cours du formateur sous forme de tableau, avec leur statut, leur catégorie, le nombre de chapitres et le nombre d'apprenants inscrits.</p>
+
+    <figure>
+        <img src="screenshots/14-mes-cours.png" alt="Liste des cours du formateur">
+        <figcaption>Figure 9 — Liste des cours créés par un formateur</figcaption>
+    </figure>
+
+    <p class="footnote">Un formateur ne peut modifier que ses propres cours : chaque action vérifie que <code>auth()->id() === $course->formateur_id</code> ou que l'utilisateur a le rôle <code>admin</code>.</p>
+</section>
+
+<!-- ╔════ PAGE 6 — ADMIN + API + CONCLUSION ════ -->
+<section class="page">
+    <span class="section-tag tag-pink">Administration &amp; API</span>
+    <h2>6. Administration, API REST et conclusion</h2>
+
+    <h3>6.1 Tableau de bord administrateur</h3>
+    <p>L'administrateur dispose d'une vue d'ensemble (4 statistiques globales, derniers utilisateurs inscrits, derniers cours publiés) et d'une interface complète de <strong>gestion des utilisateurs</strong> permettant de modifier les rôles ou supprimer des comptes.</p>
+
+    <div class="grid-2">
+        <figure>
+            <img src="screenshots/15-dashboard-admin.png" alt="Dashboard admin">
+            <figcaption>Figure 10 — Tableau de bord administrateur</figcaption>
+        </figure>
+        <figure>
+            <img src="screenshots/16-gestion-utilisateurs.png" alt="Gestion des utilisateurs">
+            <figcaption>Figure 11 — Page de gestion des utilisateurs</figcaption>
+        </figure>
+    </div>
+
+    <h3>6.2 API REST sécurisée par token</h3>
+    <p>L'application expose une API JSON protégée par <strong>Laravel Sanctum</strong>. Sept endpoints sont disponibles :</p>
+    <table>
+        <tr><th>Méthode</th><th>Endpoint</th><th>Description</th></tr>
+        <tr><td>POST</td><td><code>/api/login</code></td><td>Obtenir un token (email + password)</td></tr>
+        <tr><td>POST</td><td><code>/api/logout</code></td><td>Révoquer le token courant</td></tr>
+        <tr><td>GET</td><td><code>/api/me</code></td><td>Infos de l'utilisateur connecté</td></tr>
+        <tr><td>GET</td><td><code>/api/courses</code></td><td>Liste paginée des cours publiés</td></tr>
+        <tr><td>GET</td><td><code>/api/courses/{slug}</code></td><td>Détail d'un cours + chapitres</td></tr>
+        <tr><td>GET</td><td><code>/api/my/enrollments</code></td><td>Mes inscriptions</td></tr>
+        <tr><td>GET</td><td><code>/api/my/certificates</code></td><td>Mes certificats</td></tr>
+    </table>
+
+    <pre><span class="cmt"># 1. Obtenir un token</span>
+curl -X POST http://127.0.0.1:8000/api/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"salma@elearning.test","password":"password"}'
+
+<span class="cmt"># 2. Utiliser le token</span>
+curl http://127.0.0.1:8000/api/courses \
+  -H "Authorization: Bearer 1|abc...xyz"</pre>
+
+    <h3>6.3 Conclusion</h3>
+    <p>Ce projet nous a permis de mettre en pratique l'ensemble du cycle de développement d'une application web professionnelle : <strong>conception de la base de données</strong> (modélisation des 9 tables et de leurs relations), <strong>implémentation MVC</strong> (modèles Eloquent, contrôleurs, vues Blade), <strong>gestion fine des autorisations</strong> (middleware <code>auth</code> et <code>role</code>), <strong>upload de fichiers</strong> (images, PDF) avec validation et cycle de vie complet, <strong>API REST</strong> sécurisée par tokens, et <strong>interface responsive moderne</strong> avec Tailwind et Alpine.js.</p>
+    <p>Les axes d'amélioration futurs incluent l'envoi d'emails automatiques (confirmation d'inscription, certificat), des graphiques statistiques sur le tableau de bord admin, un mode sombre, et l'ajout d'un système de notifications dans l'interface. Nous avons cependant tenu à livrer une base fonctionnelle complète, conforme à 100% des exigences du cahier des charges, plutôt que de multiplier les options partielles.</p>
+
+    <p class="footnote">Comptes de test (mot de passe <code>password</code>) : <code>admin@elearning.test</code> · <code>marwane@elearning.test</code> · <code>salma@elearning.test</code>. Voir le fichier <code>README.md</code> pour la liste complète.</p>
+</section>
+
+</body>
+</html>
